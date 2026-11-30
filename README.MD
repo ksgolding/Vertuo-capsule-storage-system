@@ -20,7 +20,7 @@ All dimensions are in millimeters. Images below are renders of this model; color
 
 ### Wall-mounted
 
-![Three wall-mounted tracks with one mounting tab at each outside edge](vertuo-guide-images/wall.png)
+![Three wall-mounted tracks with a continuous rounded header and two outer mounting holes](vertuo-guide-images/wall.png)
 
 *Shown: three tracks, four pods per track; nominal capacity 12 pods.*
 
@@ -205,7 +205,7 @@ Equal base and top depths produce vertical tracks. A narrower top produces inwar
 | `mount_tab_height` | 22 | Header extension above the track; it also overlaps the backing by 6 mm below |
 | `mount_corner_radius` | 4 | Corner radius in the wall plane; 0 restores square tabs. Capped at half the smaller overall tab dimension. |
 
-The continuous header has rounded outer corners and a flat back. It joins both outer mounting regions across the entire track array, preserving the mounting-hole sizes and positions. The header stays in the backing plane behind the loading mouths. Guide renders predate this header change. Choose mounting hardware appropriate to the supporting surface and check head clearance before installation.
+The continuous header has rounded outer corners and a flat back. It joins both outer mounting regions across the entire track array, preserving the mounting-hole sizes and positions. The header stays in the backing plane behind the loading mouths. Choose mounting hardware appropriate to the supporting surface and check head clearance before installation.
 
 ## Loading, dispensing, and the test print
 
@@ -225,7 +225,9 @@ For manufacture, render the chosen model and export it to STL, then check orient
 
 **Changing the pod rim dimensions is discouraged.** Once the test print is accepted, retain the validated rim dimensions and fit clearances. Adjust the number of tracks, pod count, or support dimensions instead of scaling the entire model.
 
-For reference, the current measured capsule dimensions are **58 mm outer rim diameter, 48.5 mm inner diameter, and 2 mm rim thickness**. The configured allowances produce a **62.5 mm rim channel**, a **53 mm opening between the lips**, and an **11 mm rim slot**. Both diameter clearances were increased by an additional 1 mm after the test print proved too narrow. Diameter allowances are total diametral clearances, not per-side additions. The nominal gap from the inside back wall to the retaining lip was then increased from 2.5 mm to 5 mm after the next fit test found the track too shallow. To accommodate the dome of a full capsule, the rim channel and lip opening were also widened by another 1 mm total, increasing the outside track width from 66 mm to 67 mm while preserving rail thickness and lip overlap. A further 3 mm width increase brings the outside track width to 70 mm, the rim channel to 64 mm, and the lip opening to 54.5 mm, retaining the 5 mm slot depth. The rim slot was subsequently deepened by 3 mm to 8 mm. The front was then extended another 3 mm, giving an 11 mm rim slot. Two rectangular subtractions behind the retaining lips are each 4 mm deep (`groove_cutout_depth`) and run from 4 mm above the base (`groove_cutout_start_height`) to the top of the track. The entire bottom lip remains intact at its configured 3 mm height. Rails extend forward to preserve lip thickness. After improved fit with the cutouts, the overall track width was reduced by 1.5 mm to 68.5 mm (62.5 mm rim channel and 53 mm lip opening). The lower retaining lip now projects an extra 0.5 mm forward (`bottom_lip_extension`); its height stays 3 mm. The 11 mm rim slot and 4 mm cutout depth/start height remain unchanged. These fit changes still need a physical fit test. Pod pitch and track height are unchanged.
+For reference, the current measured capsule dimensions are **58 mm outer rim diameter, 48.5 mm inner diameter, and 2 mm rim thickness**. The configured allowances produce a **68.5 mm outside track width**, a **62.5 mm rim channel**, a **53 mm opening between the lips**, and an **11 mm rim slot**. Diameter allowances are total diametral clearances, not per-side additions.
+
+Two rectangular relief cutouts behind the retaining lips are each 4 mm deep (`groove_cutout_depth`) and run from 4 mm above the base (`groove_cutout_start_height`) to the top of the track. The bottom stop remains 3 mm high and projects an extra 0.5 mm forward (`bottom_lip_extension`). These are the current dimensions shown in the guide renders; they still need a physical fit test. Pod pitch and track height are unchanged.
 
 | Parameter group | Current defaults | Purpose |
 |---|---|---|
@@ -235,6 +237,7 @@ For reference, the current measured capsule dimensions are **58 mm outer rim dia
 | `rail_wall`, `back_thickness`, `lip_thickness` | 3, 3, 2 | Track construction thicknesses |
 | `bottom_stop_height` | 3 | Height of the ledge retaining the lowest pod |
 | `bottom_lip_extension` | 0.5 | Extra forward projection of the lower retaining lip |
+| `groove_cutout_depth`, `groove_cutout_start_height` | 4, 4 | Relief depth behind the retaining lips and its starting height above the base |
 | `release_fraction` | 0.58 | Height of the lip-free bottom opening as a fraction of rim diameter, above the stop |
 | `feed_height`, `feed_flare_each_side`, `feed_extra_slot_depth` | 12, 3, 1 | Loading-mouth length, outward flare, and extra slot depth |
 | `capsule_body_depth` | 42 | Illustrative capsule depth in preview only; not a manufacturing dimension |
@@ -244,3 +247,13 @@ For reference, the current measured capsule dimensions are **58 mm outer rim dia
 ---
 
 Keep the `vertuo-guide-images` folder beside this Markdown file so its illustrations remain available when sharing the guide.
+
+## Refresh the guide images
+
+All six images are generated from the current SCAD source with the example settings shown above. From the repository root, run:
+
+```powershell
+.\vertuo-guide-images\render.ps1
+```
+
+The script defaults to the Windows OpenSCAD Nightly installation. For another installation, pass `-OpenSCAD 'C:\path\to\openscad.exe'`. It renders at 3300 × 2700, removes the solid background, then downsamples to transparent 1100 × 900 PNGs in `vertuo-guide-images`. Foreground colors are averaged separately from the background to keep edges clean on light and dark pages. The script uses Windows PowerShell and built-in .NET image processing (`TransparentPng.cs`); Adobe tools and Python are not required. Keep the Nature color scheme: its exact background color (`#fafafa`) is reserved for transparency and must not be used as a model color. Rendering uses temporary copies of the source with the illustrated settings. The box-storage scene adds only the generic carton described above. The original SCAD file is unchanged.
